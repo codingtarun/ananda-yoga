@@ -1,0 +1,401 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ───────────────────────────────────────────────────────────────── */
+@layer base {
+    :root {
+        --nav-height: 4rem;
+        --ease-yoga: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    html {
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+        /* Raleway has beautiful letter-spacing at -0.01em for display text */
+        font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    }
+
+    body {
+        @apply bg-warm-50 text-warm-700 font-sans;
+        font-feature-settings: "kern" 1, "liga" 1;
+    }
+
+    h1, h2, h3, h4, h5 {
+        @apply font-serif;
+        /* Lora's calligraphic nature looks best at slightly tighter tracking */
+        letter-spacing: -0.025em;
+        line-height: 1.15;
+    }
+
+    /* Raleway's geometric forms benefit from slightly open tracking at body size */
+    p, li, td, th, label {
+        letter-spacing: 0.005em;
+    }
+
+    [x-cloak] { display: none !important; }
+
+    /* Smooth scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { @apply bg-warm-100; }
+    ::-webkit-scrollbar-thumb { @apply bg-warm-300 rounded-full; }
+    ::-webkit-scrollbar-thumb:hover { @apply bg-terracotta-400; }
+
+    /* Selection */
+    ::selection { @apply bg-terracotta-200 text-terracotta-900; }
+}
+
+/* ── Components ─────────────────────────────────────────────────────────── */
+@layer components {
+
+    /* Buttons */
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 font-semibold rounded-xl
+               transition-all duration-200 focus:outline-none focus-visible:ring-2
+               focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed
+               select-none whitespace-nowrap;
+        transition-timing-function: var(--ease-yoga);
+    }
+
+    .btn-primary {
+        @apply btn px-6 py-3 bg-terracotta-500 text-white
+               hover:bg-terracotta-600 active:scale-[0.98] active:bg-terracotta-700
+               focus-visible:ring-terracotta-400;
+        box-shadow: 0 1px 2px rgba(166,97,63,0.3), 0 4px 12px rgba(166,97,63,0.15);
+    }
+    .btn-primary:hover {
+        box-shadow: 0 2px 4px rgba(166,97,63,0.3), 0 8px 20px rgba(166,97,63,0.2);
+        transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+        @apply btn px-6 py-3 bg-white text-terracotta-600 border border-terracotta-200
+               hover:bg-terracotta-50 hover:border-terracotta-300 active:scale-[0.98]
+               focus-visible:ring-terracotta-400;
+        box-shadow: 0 1px 2px rgba(44,36,32,0.06);
+    }
+
+    .btn-ghost {
+        @apply btn px-5 py-2.5 text-warm-600 dark:text-warm-300
+               hover:bg-warm-100 dark:hover:bg-warm-700/50 active:scale-[0.98]
+               focus-visible:ring-warm-400;
+    }
+
+    .btn-sage {
+        @apply btn px-6 py-3 bg-sage-600 text-white
+               hover:bg-sage-700 active:scale-[0.98]
+               focus-visible:ring-sage-400;
+        box-shadow: 0 1px 2px rgba(80,110,70,0.25), 0 4px 12px rgba(80,110,70,0.12);
+    }
+
+    .btn-sm   { @apply text-sm px-4 py-2; }
+    .btn-lg   { @apply text-lg px-8 py-4; }
+    .btn-icon { @apply p-2.5 aspect-square; }
+
+    /* Cards */
+    .card {
+        @apply bg-white dark:bg-warm-800 rounded-2xl border border-warm-100/80 dark:border-warm-700/60 overflow-hidden;
+        box-shadow: 0 1px 3px rgba(44,36,32,0.04), 0 1px 2px rgba(44,36,32,0.03);
+    }
+
+    .card-hover {
+        @apply card;
+        transition: transform 300ms var(--ease-yoga), box-shadow 300ms var(--ease-yoga), border-color 300ms ease;
+    }
+    .card-hover:hover {
+        transform: translateY(-3px);
+        border-color: rgba(198, 122, 84, 0.15);
+        box-shadow: 0 8px 24px rgba(44,36,32,0.08), 0 2px 8px rgba(44,36,32,0.06);
+    }
+
+    .card-glass {
+        @apply rounded-2xl border border-white/10 backdrop-blur-md;
+        background: rgba(255,255,255,0.07);
+    }
+
+    /* Layout */
+    .container-yoga { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8; }
+    .section-padding { @apply py-20 lg:py-28; }
+    .section-padding-sm { @apply py-12 lg:py-16; }
+
+    /* Typography */
+    .section-eyebrow {
+        @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-terracotta-500;
+    }
+    .section-eyebrow::before {
+        content: '';
+        @apply block w-6 h-px bg-terracotta-400 flex-shrink-0;
+    }
+
+    .section-title {
+        @apply text-3xl sm:text-4xl lg:text-5xl font-serif text-warm-800 dark:text-warm-100 leading-[1.1];
+        letter-spacing: -0.025em;
+    }
+
+    .section-subtitle {
+        @apply text-lg text-warm-500 dark:text-warm-400 leading-relaxed max-w-2xl;
+    }
+
+    .display-title {
+        @apply font-serif text-5xl sm:text-6xl lg:text-7xl text-warm-800 dark:text-white leading-[1.05];
+        letter-spacing: -0.03em;
+    }
+
+    /* Badges */
+    .badge {
+        @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wide;
+    }
+    .badge-terracotta { @apply badge bg-terracotta-100 text-terracotta-700 dark:bg-terracotta-900/30 dark:text-terracotta-400; }
+    .badge-sage       { @apply badge bg-sage-100 text-sage-700 dark:bg-sage-900/30 dark:text-sage-400; }
+    .badge-gold       { @apply badge bg-gold-100 text-gold-700 dark:bg-gold-900/30 dark:text-gold-400; }
+    .badge-warm       { @apply badge bg-warm-100 text-warm-600 dark:bg-warm-700 dark:text-warm-300; }
+    .badge-green      { @apply badge bg-emerald-50 text-emerald-700; }
+    .badge-red        { @apply badge bg-red-50 text-red-600; }
+    .badge-blue       { @apply badge bg-blue-50 text-blue-700; }
+    .badge-outline    { @apply badge border border-warm-200 text-warm-600 dark:border-warm-600 dark:text-warm-400; }
+
+    /* Forms */
+    .form-input {
+        @apply w-full rounded-xl border border-warm-200 dark:border-warm-600 bg-white dark:bg-warm-700/50
+               text-warm-800 dark:text-warm-100 placeholder-warm-400 dark:placeholder-warm-500
+               px-4 py-3 text-sm
+               focus:outline-none focus:border-terracotta-400 focus:ring-4 focus:ring-terracotta-100 dark:focus:ring-terracotta-900/30
+               transition-all duration-200;
+    }
+    .form-label {
+        @apply block text-sm font-medium text-warm-600 dark:text-warm-300 mb-1.5 leading-none;
+    }
+    .form-error {
+        @apply mt-1 text-xs text-red-500 flex items-center gap-1;
+    }
+
+    /* Dividers */
+    .divider { @apply border-t border-warm-100 dark:border-warm-700/60; }
+    .divider-warm { @apply h-px bg-gradient-to-r from-transparent via-warm-200 dark:via-warm-700 to-transparent; }
+
+    /* Prose */
+    .prose-yoga {
+        @apply text-warm-600 dark:text-warm-400 leading-relaxed;
+    }
+    .prose-yoga h2 { @apply font-serif text-2xl text-warm-800 dark:text-warm-100 mt-10 mb-4; }
+    .prose-yoga h3 { @apply font-serif text-xl text-warm-800 dark:text-warm-100 mt-8 mb-3; }
+    .prose-yoga p  { @apply mb-5; }
+    .prose-yoga ul { @apply space-y-2 mb-5; }
+    .prose-yoga li { @apply flex items-start gap-2.5; }
+    .prose-yoga strong { @apply text-warm-700 dark:text-warm-200 font-semibold; }
+    .prose-yoga em    { @apply text-warm-500 italic; }
+    .prose-yoga a     { @apply text-terracotta-500 hover:text-terracotta-600 underline-offset-2 hover:underline; }
+    .prose-yoga blockquote {
+        @apply border-l-4 border-terracotta-300 pl-5 py-1 italic text-warm-500 dark:text-warm-400;
+    }
+
+    /* Nav */
+    .nav-link {
+        @apply relative px-3.5 py-2 rounded-lg text-sm font-medium text-warm-600 dark:text-warm-300
+               hover:text-terracotta-600 dark:hover:text-terracotta-400
+               hover:bg-terracotta-50/70 dark:hover:bg-terracotta-900/20
+               transition-all duration-150;
+    }
+    .nav-link.active {
+        @apply text-terracotta-600 dark:text-terracotta-400 bg-terracotta-50 dark:bg-terracotta-900/20 font-semibold;
+    }
+
+    /* Stats */
+    .stat-card {
+        @apply flex flex-col items-center justify-center text-center p-6;
+    }
+    .stat-value {
+        @apply font-serif text-4xl font-bold text-terracotta-500 leading-none mb-1.5;
+        letter-spacing: -0.03em;
+    }
+    .stat-label {
+        @apply text-sm text-warm-400 dark:text-warm-500 font-medium;
+    }
+
+    /* Reveal animation (applied by JS IntersectionObserver)
+       GPU-accelerated via will-change — removed after animation to free resources */
+    .reveal {
+        opacity: 0;
+        transform: translateY(16px);
+        /* Reduced to 0.5s — UI Pro Max max for complex transitions is 400ms,
+           keeping slight overhead for the organic yoga brand feel */
+        transition: opacity 0.5s var(--ease-yoga), transform 0.5s var(--ease-yoga);
+        will-change: opacity, transform;
+    }
+    .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+        /* Release GPU layer after animation completes */
+        will-change: auto;
+    }
+    /* Stagger delays at 60ms steps (UI Pro Max: 30–50ms per item)
+       Slightly higher for yoga brand — slower = more serene */
+    .reveal-delay-1 { transition-delay: 60ms; }
+    .reveal-delay-2 { transition-delay: 120ms; }
+    .reveal-delay-3 { transition-delay: 180ms; }
+    .reveal-delay-4 { transition-delay: 240ms; }
+    .reveal-delay-5 { transition-delay: 300ms; }
+    .reveal-delay-6 { transition-delay: 360ms; }
+
+    /* Image overlay */
+    .img-hover-zoom {
+        @apply overflow-hidden;
+    }
+    .img-hover-zoom img {
+        @apply transition-transform duration-700;
+        will-change: transform;
+    }
+    .img-hover-zoom:hover img {
+        transform: scale(1.06);
+    }
+
+    /* Pill nav (used in filters) */
+    .pill-nav { @apply flex items-center gap-2 flex-wrap; }
+    .pill {
+        @apply px-4 py-2 rounded-full text-sm font-medium transition-all duration-150
+               border border-warm-200 dark:border-warm-700 text-warm-500 dark:text-warm-400
+               hover:border-terracotta-300 hover:text-terracotta-600
+               dark:hover:border-terracotta-700 dark:hover:text-terracotta-400
+               cursor-pointer;
+    }
+    .pill.active {
+        @apply bg-terracotta-500 border-terracotta-500 text-white;
+    }
+
+    /* Page hero utility */
+    .page-hero {
+        @apply relative overflow-hidden bg-warm-900 flex items-end;
+        min-height: clamp(280px, 45vh, 420px);
+    }
+
+    /* Floating card (decorative) */
+    .float-card {
+        @apply card p-4 shadow-xl;
+        animation: floatY 5s ease-in-out infinite;
+    }
+    @keyframes floatY {
+        0%, 100% { transform: translateY(0px); }
+        50%       { transform: translateY(-10px); }
+    }
+
+    /* Line decoration */
+    .line-decoration {
+        @apply relative;
+    }
+    .line-decoration::after {
+        content: '';
+        @apply absolute -bottom-2 left-0 h-0.5 bg-terracotta-400 rounded-full;
+        width: 40px;
+    }
+
+    /* Gradient text */
+    .gradient-text {
+        background: linear-gradient(135deg, #C67A54 0%, #B5944F 50%, #C67A54 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    /* Glass morphism surface */
+    .surface-glass {
+        @apply backdrop-blur-xl border border-white/15;
+        background: rgba(255,255,255,0.06);
+    }
+}
+
+/* ── Utilities ──────────────────────────────────────────────────────────── */
+@layer utilities {
+    .text-balance   { text-wrap: balance; }
+    .font-tracking-loose { letter-spacing: 0.12em; }
+    .transition-yoga { transition-timing-function: var(--ease-yoga); }
+
+    /* Custom scrollbar hide */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Shadow utilities */
+    .shadow-glow-terracotta { box-shadow: 0 0 30px rgba(198,122,84,0.3); }
+    .shadow-glow-sage       { box-shadow: 0 0 30px rgba(125,139,106,0.3); }
+    .shadow-warm-sm  { box-shadow: 0 1px 3px rgba(44,36,32,0.05), 0 1px 2px rgba(44,36,32,0.04); }
+    .shadow-warm-md  { box-shadow: 0 4px 12px rgba(44,36,32,0.08), 0 2px 6px rgba(44,36,32,0.05); }
+    .shadow-warm-lg  { box-shadow: 0 10px 28px rgba(44,36,32,0.1), 0 4px 10px rgba(44,36,32,0.07); }
+    .shadow-warm-xl  { box-shadow: 0 20px 48px rgba(44,36,32,0.14), 0 8px 20px rgba(44,36,32,0.08); }
+
+    /* Skeleton loading shimmer — use instead of spinners for content areas > 300ms */
+    .shimmer {
+        background: linear-gradient(
+            90deg,
+            rgba(245,240,235,1) 0%,
+            rgba(250,246,241,1) 40%,
+            rgba(245,240,235,1) 100%
+        );
+        background-size: 200% 100%;
+        animation: shimmer 1.6s linear infinite;
+    }
+    .dark .shimmer {
+        background: linear-gradient(
+            90deg,
+            rgba(28,23,20,1) 0%,
+            rgba(44,36,32,1) 40%,
+            rgba(28,23,20,1) 100%
+        );
+        background-size: 200% 100%;
+    }
+
+    /* Grain texture overlay — artisanal depth for hero/dark sections.
+       Add `grain` to a `relative overflow-hidden` parent element.       */
+    .grain::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.035;
+        mix-blend-mode: overlay;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+        background-repeat: repeat;
+        background-size: 300px 300px;
+    }
+
+    /* Tabular numbers — prevents layout shift in stat counters, prices, timers */
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+}
+
+/* ── Reduced Motion (WCAG 2.1 SC 2.3.3) ────────────────────────────────────── */
+/* CRITICAL: Users with vestibular disorders or motion sensitivity must have
+   all non-essential animations disabled when they set this OS preference.     */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+    }
+
+    /* Reveal elements must be immediately visible — never hidden by animation */
+    .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        will-change: auto !important;
+    }
+
+    /* Floating card must be static */
+    .float-card {
+        animation: none !important;
+    }
+
+    /* Shimmer shows static state */
+    .shimmer {
+        animation: none !important;
+        background: rgba(245,240,235,1);
+    }
+}
